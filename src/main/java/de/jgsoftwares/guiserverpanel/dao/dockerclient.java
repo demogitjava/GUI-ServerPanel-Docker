@@ -133,7 +133,7 @@ public class dockerclient implements Idockerclient
         
         // active config
         DockerClientConfig config = DefaultDockerClientConfig.createDefaultConfigBuilder()
-                .withDockerHost("tcp://10.255.255.1:2375")
+                .withDockerHost("tcp://10.255.255.1:2375")     
                 .build();
        
         config.getDockerHost();
@@ -143,6 +143,8 @@ public class dockerclient implements Idockerclient
         NettyDockerCmdExecFactory nettyFactory = new NettyDockerCmdExecFactory().withConnectTimeout(null);
         nettyFactory.init(config);
         
+        
+        
                 //.withConnectTimeout(5000) // Verbindungstimeout in ms
                 //.withReadTimeout(30000);  // Read-Timeout in ms
 
@@ -151,18 +153,15 @@ public class dockerclient implements Idockerclient
                 .withDockerCmdExecFactory(nettyFactory)
                 .build();
         
+        
+      
+        
         // insecure registry
         Info info = dockerClient.infoCmd().exec();
         InfoRegistryConfig registryConfig = info.getRegistryConfig();
         
-        
         ArrayList arrayregistry = (ArrayList) registryConfig.getInsecureRegistryCIDRs();
         arrayregistry.removeAll(registryConfig.getInsecureRegistryCIDRs());
-        
-      
-      
-        
-        
         
         List<String> insecureCidrs = registryConfig.getInsecureRegistryCIDRs();
         System.out.println("Insecure Registry CIDRs: " + insecureCidrs);
@@ -170,7 +169,9 @@ public class dockerclient implements Idockerclient
         insecureCidrs.add("10.255.255.1/32");
         System.out.print("insecureCidrs 10.255.255.1/32");
       
+      
         
+      
         
         
         

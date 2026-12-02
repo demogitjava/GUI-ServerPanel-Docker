@@ -19,29 +19,43 @@ docker network rm ingress
 docker gwbridge
 
     docker network create --subnet 10.255.255.0/24 --opt com.docker.network.bridge.name=docker_gwbridge --opt com.docker.network.bridge.enable_icc=true --scope global --opt com.docker.network.bridge.enable_ip_masquerade=true docker_gwbridge
+    
     NETWORK ID     NAME              DRIVER    SCOPE
     4a339xxxxxxx   docker_gwbridge   bridge    global
     a54a7xxxxxxx   host              host      local
     5a17bxxxxxxx   none              null      local
 
-add interface to docker_gwbridge 
 
-    root@demogitjava:~# brctl addif docker_gwbridge vlan0
-    root@demogitjava:~# brctl show
+
+    [root@ipfire /]# brctl addif docker_gwbridge vlan0
+    [root@ipfire /]# brctl show
     bridge name     bridge id               STP enabled     interfaces
-    docker_gwbridge         8000.024222a8b2fb       no              vlan0
+    docker_gwbridge         8000.6e64160ba5e2       yes             vethb0cef68  <- vlan from docker_gwbridge 
+                                                            vlan0
+    [root@ipfire /]# 
+
+ 
+
+    run docker_gwbridge ipfire container on 100 mbit 
+    tc qdisc add dev docker_gwbridge root tbf rate 100mbit burst 32kbit latency 400ms
+    ip link set eth0 promisc on
 
 
 
+    routing table add route for docker_gwbridge 
+    route add -net 0.0.0.0 gw 10.255.255.1 netmask 255.255.255.255 dev docker_gwbridge metric 10
 
-    docker_gwbridge /24 subnet 
-     root@demogitjava:~# route -n
+
+   [root@ipfire /]# route -n
     Kernel IP routing table
     Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
-    0.0.0.0         10.255.255.1    0.0.0.0         UG    0      0        0 eth0
-    10.255.255.0    0.0.0.0         255.255.255.0   U     0      0        0 docker_gwbridge
+    0.0.0.0         10.255.255.1    255.255.255.255 UGH   10     0        0 docker_gwbridge
+    0.0.0.0         217.160.255.1   0.0.0.0         UG    0      0        0 eth0
+    10.255.255.1    0.0.0.0         255.255.255.255 UH    0      0        0 eth0
     192.168.10.0    0.0.0.0         255.255.255.0   U     0      0        0 wg0
-    root@demogitjava:~# 
+    217.160.255.1   0.0.0.0         255.255.255.255 UH    0      0        0 eth0
+    [root@ipfire /]# 
+
 
     root@demogitjava:~# 
     root@demogitjava:~# service
