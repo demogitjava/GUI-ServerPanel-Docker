@@ -4258,9 +4258,20 @@ public class dockerclient implements Idockerclient
              
              // set network speed to 100 mbit half with 
              // network interface eth0
-             //ExecCreateCmdResponse networkspeedeth0 = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "ethtool -s eth0 speed 100 duplex half").withAttachStdout(true).withAttachStderr(true).exec();
-             //dockerClient.execStartCmd(networkspeedeth0.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
-             //System.out.print("set network speed to 100 mbit half with ethtool -- command -- ethtool -s eth0 speed 100 duplex half" + "\n");
+             ExecCreateCmdResponse networkspeedeth0 = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "ethtool -s eth0 speed 100 duplex half").withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(networkspeedeth0.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("set network speed to 100 mbit half with ethtool -- command -- ethtool -s eth0 speed 100 duplex half" + "\n");
+             
+             
+             // edit resolv.conf
+             ExecCreateCmdResponse execclearresolv = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", ":>  /etc/resolv.conf").withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execclearresolv.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("clear file /etc/resolv.conf" + "\n");
+             
+             String stnameserver = "nameserver 10.255.255.1";
+             ExecCreateCmdResponse execaddnameserver = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "echo " + "" + stnameserver + " >> /etc/resolv.conf").withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execaddnameserver.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("add String to /etc/resolv.conf" + stnameserver + "\n");
              
              // delete provider dns2 file
              ExecCreateCmdResponse setdns1 = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "rm -rf /var/run/dns1").withAttachStdout(true).withAttachStderr(true).exec();
@@ -4273,18 +4284,20 @@ public class dockerclient implements Idockerclient
              System.out.print("delete dns1 file form path /var/run/dns2" + "\n");
              
              // set ethtool to 10000 duplex half
-             String eth0togigabit = "ethtool -s eth0 speed 10000 duplex half autoneg off";
+             String eth0togigabit = "ethtool -s eth0 speed 100 duplex half autoneg off";
              ExecCreateCmdResponse exetoolsetspeed = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", eth0togigabit).withAttachStdout(true).withAttachStderr(true).exec();
              dockerClient.execStartCmd(exetoolsetspeed.getId()).exec(new ExecStartResultCallback(System.out, System.err));
              System.out.print("set network speed to 10 Gib half" + "\n");
              
              
                // set ethtool to 10000 duplex half
-             String ststartunbound = "/etc/rc.d/init.d/unbound start";
+             String ststartunbound = "/etc/rc.d/init.d/unbound stop";
              ExecCreateCmdResponse exestartunbound = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", ststartunbound).withAttachStdout(true).withAttachStderr(true).exec();
              dockerClient.execStartCmd(exestartunbound.getId()).exec(new ExecStartResultCallback(System.out, System.err));
              System.out.print("start unbound " + "\n");
              
+             
+       
              
              
              // ethtool -s eth0 port fibre
