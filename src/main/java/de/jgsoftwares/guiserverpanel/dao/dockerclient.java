@@ -4095,6 +4095,7 @@ public class dockerclient implements Idockerclient
                 HostConfig hostConfig = HostConfig.newHostConfig();
                         //.withPortBindings(PortBinding.parse("80:80"), PortBinding.parse("1527:1527"));
                
+                          
                         
                 hostConfig.getPortBindings();
                 System.out.print("port bindinges " + hostConfig.getPortBindings());
