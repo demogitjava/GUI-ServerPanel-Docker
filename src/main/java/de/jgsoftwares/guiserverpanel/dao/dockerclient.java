@@ -520,9 +520,9 @@ public class dockerclient implements Idockerclient
                 Network network = dockerClient.inspectNetworkCmd().withNetworkId(stinterfacename).exec();
                 
                 HostConfig hostConfig = HostConfig.newHostConfig().withPortBindings(PortBinding.parse("8443:8443"));
-                System.out.print("""
-                                 start Lanserver with hostConfig 
-                                 """);
+                hostConfig.getPortBindings();
+                System.out.print("port bindinges " + hostConfig.getPortBindings());
+           
                 
                 
                 
@@ -1104,8 +1104,11 @@ public class dockerclient implements Idockerclient
                 
                 
                 
-                HostConfig hostConfig = HostConfig.newHostConfig().withPortBindings(PortBinding.parse("1527:1527"));
-             
+                HostConfig hostConfig = HostConfig.newHostConfig()
+                        .withPortBindings(PortBinding.parse("1527:1527"));
+              
+                hostConfig.getPortBindings();
+                System.out.print("port bindinges " + hostConfig.getPortBindings());
                 
                 System.out.print("""
                                  start network config for container derbydb 
@@ -2048,6 +2051,8 @@ public class dockerclient implements Idockerclient
                 Network network = dockerClient.inspectNetworkCmd().withNetworkId(stinterfacename).exec();
 
                 HostConfig hostConfig = HostConfig.newHostConfig().withPortBindings(PortBinding.parse("3306:3306"));
+                hostConfig.getPortBindings();
+                System.out.print("port bindinges " + hostConfig.getPortBindings());
                 //Isolation.PROCESS.getValue();
                 // add container to host network
                 hostConfig.withNetworkMode(stinterfacename).getKernelMemory();
@@ -2391,8 +2396,11 @@ public class dockerclient implements Idockerclient
                 network.getInternal().equals(false);
             
      
-                HostConfig hostConfig = HostConfig.newHostConfig().withPortBindings(PortBinding.parse("80:80"), PortBinding.parse("1527:1527"));
-
+                HostConfig hostConfig = HostConfig.newHostConfig()
+                        .withPortBindings(PortBinding.parse("80:80"));
+                hostConfig.getPortBindings();
+                System.out.print("port bindinges " + hostConfig.getPortBindings());
+                
 
                 // bind ubus to container
                 hostConfig.withBinds(new Bind("/var/run/ubus/ubus.sock", ubussocket));
@@ -2405,7 +2413,7 @@ public class dockerclient implements Idockerclient
                                  started network config for landingpage 
                                  """);
                 System.out.print("""
-                                 used ports are 80 and 1527 for derbydb  on java25 port 80 is started with upd for html3
+                                 used ports are 80 for http on java25 port 80 is started with tcp for html2 for java27 upd is set
                                  """);
                 // add container to host network
                 hostConfig.withNetworkMode(stinterfacename);
@@ -2596,9 +2604,8 @@ public class dockerclient implements Idockerclient
                     .withVolumes(ubussocket)
                     //.withCmd(cmd)
                     .withHostConfig(hostConfig)
-                    
                     //.withExposedPorts(tcp80, tcp1527)    
-                    .withExposedPorts(tcp80)  
+                    .withExposedPorts(tcp80)
                     //.withIpv4Address(ConfigPanel.stwanip) // not host only user defined network 
                     //.getExposedPorts(stgetexposedport)
                     // .withExposedPorts(tcp1527)
@@ -3671,8 +3678,9 @@ public class dockerclient implements Idockerclient
                 Network network = dockerClient.inspectNetworkCmd().withNetworkId(stinterfacename).exec();
                 network.getInternal().equals(false);
                 
-                HostConfig hostConfig = HostConfig.newHostConfig();
-                        //.withPortBindings(PortBinding.parse("80:80"), PortBinding.parse("1527:1527"));
+                HostConfig hostConfig = HostConfig.newHostConfig().withPortBindings(PortBinding.parse("443:443"));
+                hostConfig.getPortBindings();
+                System.out.print("port bindinges " + hostConfig.getPortBindings());
                 
                
                 
@@ -4086,7 +4094,10 @@ public class dockerclient implements Idockerclient
                 
                 HostConfig hostConfig = HostConfig.newHostConfig();
                         //.withPortBindings(PortBinding.parse("80:80"), PortBinding.parse("1527:1527"));
-                
+               
+                        
+                hostConfig.getPortBindings();
+                System.out.print("port bindinges " + hostConfig.getPortBindings());
 
                 // add container to docker_gwbridge
                 hostConfig.withNetworkMode("docker_gwbridge"); //.getKernelMemory();
@@ -4365,6 +4376,8 @@ public class dockerclient implements Idockerclient
                 network.getInternal().equals(false);
                 
                 HostConfig hostConfig = HostConfig.newHostConfig().withPortBindings(PortBinding.parse(inthttpport + ":" + inthttpport));
+                hostConfig.getPortBindings();
+                System.out.print("port bindinges " + hostConfig.getPortBindings());
                
                 hostConfig.withNetworkMode(stinterfacename);
                 hostConfig.getNetworkMode();
