@@ -4092,8 +4092,10 @@ public class dockerclient implements Idockerclient
                 Network network = dockerClient.inspectNetworkCmd().withNetworkId(stinterfacename).exec();
                 network.getInternal().equals(false);
                 
-                HostConfig hostConfig = HostConfig.newHostConfig();
-                        //.withPortBindings(PortBinding.parse("80:80"), PortBinding.parse("1527:1527"));
+                HostConfig hostConfig = HostConfig.newHostConfig()
+                        .withPortBindings(
+                                //PortBinding.parse("4789:4789"),
+                                PortBinding.parse("51820:51820")); // vxlan - wireguard
                
                           
                         
