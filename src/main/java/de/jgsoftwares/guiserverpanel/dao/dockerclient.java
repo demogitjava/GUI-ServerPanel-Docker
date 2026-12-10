@@ -4095,7 +4095,7 @@ public class dockerclient implements Idockerclient
                 HostConfig hostConfig = HostConfig.newHostConfig()
                         .withPortBindings(
                                 //PortBinding.parse("4789:4789"),
-                                PortBinding.parse("51820:51820")); // vxlan - wireguard
+                                PortBinding.parse("51820:51820"));  // wireguard
                
                           
                         
