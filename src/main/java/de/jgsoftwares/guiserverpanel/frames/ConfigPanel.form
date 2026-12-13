@@ -105,7 +105,7 @@
                           <Component id="jLabel23" alignment="0" min="-2" pref="291" max="-2" attributes="0"/>
                           <Component id="jLabel21" alignment="0" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="0" pref="63" max="32767" attributes="0"/>
+                      <EmptySpace min="0" pref="41" max="32767" attributes="0"/>
                   </Group>
                   <Component id="jSeparator1" alignment="0" max="32767" attributes="0"/>
               </Group>
@@ -397,7 +397,7 @@
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="33" green="0" red="ff" type="rgb"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="install ipfire container first  - on panel openwrt - ipfire"/>
+        <Property name="text" type="java.lang.String" value="install ipfire container first  - on panel openwrt - ipfire and ipfire_gwbridge "/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel16">
@@ -483,7 +483,7 @@
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel22">
       <Properties>
-        <Property name="text" type="java.lang.String" value="/etc/init.d/firewall start"/>
+        <Property name="text" type="java.lang.String" value="/etc/init.d/firewall start &amp;&amp; /etc/init.d/network start"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel23">

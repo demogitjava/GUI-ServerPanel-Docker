@@ -171,7 +171,7 @@ public class ConfigPanel extends javax.swing.JPanel {
         jComboBox6.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "29", "25", "17", "11", " " }));
 
         jLabel15.setForeground(new java.awt.Color(255, 0, 51));
-        jLabel15.setText("install ipfire container first  - on panel openwrt - ipfire");
+        jLabel15.setText("install ipfire container first  - on panel openwrt - ipfire and ipfire_gwbridge ");
 
         jLabel16.setText("list iptables rules with");
 
@@ -209,7 +209,7 @@ public class ConfigPanel extends javax.swing.JPanel {
 
         jLabel21.setText("--- Hostpanel config ---");
 
-        jLabel22.setText("/etc/init.d/firewall start");
+        jLabel22.setText("/etc/init.d/firewall start && /etc/init.d/network start");
 
         jLabel23.setText("/etc/init.d/odhcpd stop");
 
@@ -285,7 +285,7 @@ public class ConfigPanel extends javax.swing.JPanel {
                             .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 291, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel21))
-                        .addGap(0, 63, Short.MAX_VALUE))
+                        .addGap(0, 41, Short.MAX_VALUE))
                     .addComponent(jSeparator1))
                 .addContainerGap())
         );

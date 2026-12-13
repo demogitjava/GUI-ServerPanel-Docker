@@ -24,7 +24,7 @@ import static de.jgsoftwares.guiserverpanel.frames.ConfigPanel.stinterfacename;
 import static de.jgsoftwares.guiserverpanel.frames.ConfigPanel.styourdomainname;
 import de.jgsoftwares.guiserverpanel.frames.LanServerTCP;
 import de.jgsoftwares.guiserverpanel.frames.Landingpage;
-
+import com.github.dockerjava.api.model.HostConfig;
 import javax.swing.tree.DefaultMutableTreeNode;
 
 import de.jgsoftwares.guiserverpanel.frames.MainPanel;
