@@ -511,15 +511,19 @@ public class dockerclient implements Idockerclient
                                      the landingpage with java version > 25 ist started with port udp over http on port 80 
                                      """);
                 }
-                
+                ExposedPort tcp9092 = ExposedPort.tcp(9092);
                 
                 
                 Ports portBindings = new Ports();
                 portBindings.bind(tcp8443, Ports.Binding.bindPort(8443));     
+                portBindings.bind(tcp9092, Ports.Binding.bindPort(9092));  
                 // connect to network like eth0 or eth0.10
                 Network network = dockerClient.inspectNetworkCmd().withNetworkId(stinterfacename).exec();
                 
-                HostConfig hostConfig = HostConfig.newHostConfig().withPortBindings(PortBinding.parse("8443:8443"));
+                HostConfig hostConfig = HostConfig.newHostConfig().withPortBindings(
+                        PortBinding.parse("8443:8443"),
+                        PortBinding.parse("9092:9092")
+                );
                 hostConfig.getPortBindings();
                 System.out.print("port bindinges " + hostConfig.getPortBindings());
            
@@ -661,12 +665,13 @@ public class dockerclient implements Idockerclient
                   getDockerClient(dockerClient);
                   
                   CreateContainerResponse container = dockerClient.createContainerCmd(stimage + ":" + stimagetag)
-                 .withCmd("/bin/ash", "/root/LanServer.sh")
+                 //.withCmd("/bin/ash", "/root/LanServer.sh")
                  .withName("openwrtlanservertcp")
                  .withUser("root") 
                  .withEnv("NETWORK_IF=" + ConfigPanel.stcontainerinterface) 
                  .withHostConfig(hostConfig)
-                 .withExposedPorts(tcp8443)
+                 .withHostName("")
+                 .withExposedPorts(tcp8443, tcp9092)
                 // .withExposedPorts(tcp1527)
                  .withDomainName(styourdomainname)
                  //.withIpv4Address(stwanip)
@@ -683,7 +688,39 @@ public class dockerclient implements Idockerclient
                  // start container openwrtlanserver
                  dockerClient.startContainerCmd(container.getId()).exec();
                
-                    /*
+             
+                 
+                 
+             de.jgsoftwares.guiserverpanel.config.containerconfig openwrtcontainerconfig = new de.jgsoftwares.guiserverpanel.config.containerconfig();
+             ArrayList arrayfeed = openwrtcontainerconfig.openwrt2305disfeedtohttp(arraylistdistfeed);
+             // edit openwrt2305 feed to http 217.160.255.254
+             //openwrt2305disfeedtohttp(stcontainername, arraylistdistfeed);
+             //clear disfeed
+             ExecCreateCmdResponse execclearfeed = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", ":> /etc/opkg/distfeeds.conf").withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execclearfeed.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("clear file /etc/opkg/disfeed" + "\n");
+             
+             
+             
+             //arrayfeed = new ArrayList();
+             // get ArrayList size
+             for(int i = 0; i <  arrayfeed.size(); i++)
+             {
+                 
+                 String staddtofeed = (String) arrayfeed.get(i);
+                 
+                 ExecCreateCmdResponse execaddstringdistfeed = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "echo " + "" +  staddtofeed + " >> /etc/opkg/distfeeds.conf").withAttachStdout(true).withAttachStderr(true).exec();
+                 dockerClient.execStartCmd(execaddstringdistfeed.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+                 System.out.print("add String to /etc/opkg/disfeed.conf" + staddtofeed + "\n");
+               
+             }
+             System.out.print("edit openwrtlandingpagedebug /etc/opgk/disfeed.conf to ip 217.160.255.254");
+                 
+                 
+                 
+                 
+                 
+                 /*
                 
                 clear files in the docker container 
                 openwrt2305host
@@ -893,18 +930,7 @@ public class dockerclient implements Idockerclient
                               delete file /etc/board.d/02_network 
                               """);
             
-             ArrayList arrayfeed = new ArrayList();
-             // get ArrayList size
-             for(int i = 0; i <  arrayfeed.size(); i++)
-             {
-                 
-                 String staddtofeed = (String) arrayfeed.get(i);
-                 
-                 ExecCreateCmdResponse execaddstringdistfeed = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "echo " + "" +  staddtofeed + " >> /etc/opkg/distfeeds.conf").withAttachStdout(true).withAttachStderr(true).exec();
-                 dockerClient.execStartCmd(execaddstringdistfeed.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
-                 System.out.print("add String to /etc/opkg/disfeed.conf" + staddtofeed + "\n");
-             
-             }
+        
              
                /*
                 opkg update
@@ -946,7 +972,6 @@ public class dockerclient implements Idockerclient
                  .withName("oraclelinuxlanserver")
                  .withUser("root") 
                  .withHostConfig(hostConfig)
-                 
                  .withExposedPorts(tcp8443)
                 // .withExposedPorts(tcp1527)
                  .withDomainName(styourdomainname)
