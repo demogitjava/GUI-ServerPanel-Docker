@@ -2806,11 +2806,72 @@ public class dockerclient implements Idockerclient
                
              }
              System.out.print("edit openwrtlandingpagedebug /etc/opgk/disfeed.conf to ip 217.160.255.254");
-              /*
+             /*
                 
                 clear files in the docker container 
                 landingpage
              */
+            
+             /*
+             
+                clear openwrt files on /etc/config
+                
+                create file /etc/config/network
+             */
+             // cat /etc/config/dhcp
+             String cleardhcp = "/etc/config/dhcp";
+             ExecCreateCmdResponse execleardhcp = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "cat /dev/null > " + cleardhcp).withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execleardhcp.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("flush file /etc/config/dhcp");
+             
+             // cat /etc/config/dropbear
+             String cleardropbear = "/etc/config/dropbear";
+             ExecCreateCmdResponse execleardropbear = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "cat /dev/null > " + cleardropbear).withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execleardropbear.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("flush file /etc/config/dropbear");
+             
+             // cat /etc/config/firewall
+             String clearfirewall = "/etc/config/firewall";
+             ExecCreateCmdResponse execlearfirewall = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "cat /dev/null > " + clearfirewall).withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execlearfirewall.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("flush file /etc/config/firewall");
+             
+              // cat /etc/config/luci
+             String clearluci = "/etc/config/luci";
+             ExecCreateCmdResponse execlearluci = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "cat /dev/null > " + clearluci).withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execlearluci.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("flush file /etc/config/luci");
+             
+             // cat /etc/config/rpcd
+             String clearrpcd = "/etc/config/rpcd";
+             ExecCreateCmdResponse execlearrpcd = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "cat /dev/null > " + clearrpcd).withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execlearrpcd.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("flush file /etc/config/rpcd");
+             
+             // cat /etc/config/ucitrack
+             String clearucitrack = "/etc/config/ucitrack";
+             ExecCreateCmdResponse execlearucitrack = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "cat /dev/null > " + clearucitrack).withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execlearrpcd.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("flush file /etc/config/ucitrack");
+             
+              // cat /etc/config/uhttpd
+             String clearuhttpd = "/etc/config/uhttpd";
+             ExecCreateCmdResponse execlearuhttpd = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "cat /dev/null > " + clearuhttpd).withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execlearuhttpd.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("flush file /etc/config/uhttpd");
+             
+             // create /etc/config/network
+             String stcreatenetwork = "/etc/config/network";
+             ExecCreateCmdResponse execcreatenetwork = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "cat >" + stcreatenetwork).withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execcreatenetwork.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("create file /etc/config/network");
+             
+             
+             /*
+                clear files /etc/
+             
+             */
+              
              // cat /dev/null > /etc/hosts
              String clearhostsfile = "/etc/hosts";
              ExecCreateCmdResponse execlearhost = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "cat /dev/null > " + clearhostsfile).withAttachStdout(true).withAttachStderr(true).exec();
@@ -2920,6 +2981,22 @@ public class dockerclient implements Idockerclient
              //stdns1 = publicdnsserverconfig.getStdns1();
              //stdns2 = publicdnsserverconfig.getStdns2();
              
+             
+             // add bond to /etc/config/network
+             String stbond = """
+                                config device
+                                    option type 'bonding'
+                                    option name 'docker_gwbridge'
+                                    option policy '802.3ad'
+                                    list ports 'eth0'
+                                    option xmit_hash_policy 'layer3+4'
+                                    option lacp_rate 'fast'
+                                    option monitor_interval '100'
+                             """;
+             
+             ExecCreateCmdResponse execaddstringnetworkbond = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "echo " + stbond + " >> /etc/config/network").withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execaddstringnetworkbond.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("write String to "  + stbond + " >> /etc/config/network" + "to landingpage container " + "\n");
              
          
              //nameserver dnsip1
