@@ -618,7 +618,7 @@ public class dockerclient implements Idockerclient
 
                 hostConfig.withCpuShares(0);
                 hostConfig.getCpuShares();
-                System.out.print("landingpage cpushare - firewall config to " + hostConfig.getCpuShares() + "\n");
+                System.out.print("lanserver cpushare - firewall config to " + hostConfig.getCpuShares() + "\n");
                 
                 
               
@@ -665,12 +665,12 @@ public class dockerclient implements Idockerclient
                   getDockerClient(dockerClient);
                   
                   CreateContainerResponse container = dockerClient.createContainerCmd(stimage + ":" + stimagetag)
-                 //.withCmd("/bin/ash", "/root/LanServer.sh")
+                 .withCmd("/bin/ash", "/root/LanServer.sh")
                  .withName("openwrtlanservertcp")
                  .withUser("root") 
                  .withEnv("NETWORK_IF=" + ConfigPanel.stcontainerinterface) 
                  .withHostConfig(hostConfig)
-                 .withHostName("")
+                 //.withHostName("")
                  .withExposedPorts(tcp8443, tcp9092)
                 // .withExposedPorts(tcp1527)
                  .withDomainName(styourdomainname)
@@ -690,7 +690,7 @@ public class dockerclient implements Idockerclient
                
              
                  
-                 
+                 /*
              de.jgsoftwares.guiserverpanel.config.containerconfig openwrtcontainerconfig = new de.jgsoftwares.guiserverpanel.config.containerconfig();
              ArrayList arrayfeed = openwrtcontainerconfig.openwrt2305disfeedtohttp(arraylistdistfeed);
              // edit openwrt2305 feed to http 217.160.255.254
@@ -716,7 +716,7 @@ public class dockerclient implements Idockerclient
              }
              System.out.print("edit openwrtlandingpagedebug /etc/opgk/disfeed.conf to ip 217.160.255.254");
                  
-                 
+                 */
                  
                  
                  
