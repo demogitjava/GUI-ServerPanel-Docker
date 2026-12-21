@@ -4085,6 +4085,18 @@ public class dockerclient implements Idockerclient
              dockerClient.execStartCmd(execaddstringpublicdnsip2.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
              System.out.print("write String to" +  stdns2 + " >> /etc/resolv.conf" + " to ipfire landingapge " + "\n");
              
+             
+             /*
+                edit resolv.conf file premission to 440 
+                to read only 
+                
+             */
+             String stresolvreadonly = "chmod 440 /etc/resolv.conf";
+             ExecCreateCmdResponse execresolvreadonly = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", stresolvreadonly).withAttachStdout(true).withAttachStderr(true).exec();
+             dockerClient.execStartCmd(execresolvreadonly.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
+             System.out.print("edit /etc/resolv.conf to premission 440 read only" + "\n");
+             
+             
              // local commit container
              // jgsoftwares/ipfire:cloud 
              dockerClient.commitCmd("ipfire").withRepository("jgsoftwares/ipfire").withTag(stimagetag).exec();
@@ -4472,9 +4484,6 @@ public class dockerclient implements Idockerclient
              ExecCreateCmdResponse execresolvreadonly = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", stresolvreadonly).withAttachStdout(true).withAttachStderr(true).exec();
              dockerClient.execStartCmd(execresolvreadonly.getId()).exec(new ExecStartResultCallback(System.out, System.err)).awaitCompletion();
              System.out.print("edit /etc/resolv.conf to premission 440 read only" + "\n");
-             
-             
-             // chmod 440 resolv.conf
              
              // delete provider dns2 file
              ExecCreateCmdResponse setdns1 = dockerClient.execCreateCmd(container.getId()).withCmd("sh", "-c", "rm -rf /var/run/dns1").withAttachStdout(true).withAttachStderr(true).exec();
