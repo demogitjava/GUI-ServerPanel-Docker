@@ -94,7 +94,7 @@ public class firewallconfig extends javax.swing.JPanel {
     private void jList1ComponentAdded(java.awt.event.ContainerEvent evt) {//GEN-FIRST:event_jList1ComponentAdded
         // TODO add your handling code here:
         de.jgsoftwares.guiserverpanel.dao.IpfireConfig ipfireconfig = new de.jgsoftwares.guiserverpanel.dao.IpfireConfig();
-        ipfireconfig.firewallconfig();
+        ipfireconfig.listfirewallconfig();
     }//GEN-LAST:event_jList1ComponentAdded
 
 

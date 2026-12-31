@@ -536,9 +536,10 @@ public class dockerclient implements Idockerclient
                 
                 
                 //hostConfig.withCapAdd(com.github.dockerjava.api.model.Capability.NET_ADMIN)
-                hostConfig.withCapAdd(Capability.NET_ADMIN);
-                hostConfig.withCapAdd(Capability.NET_RAW);
-                hostConfig.withCapAdd(Capability.SYS_ADMIN);
+                hostConfig.withCapAdd(Capability.NET_ADMIN, Capability.NET_RAW, Capability.SYS_ADMIN);  
+                //hostConfig.withCapAdd(Capability.NET_ADMIN);
+                //hostConfig.withCapAdd(Capability.NET_RAW);
+                //hostConfig.withCapAdd(Capability.SYS_ADMIN);
                 hostConfig.getCapAdd();
                 System.out.print("with Capability" + hostConfig.getCapAdd() + "\n");
                 
@@ -1159,9 +1160,10 @@ public class dockerclient implements Idockerclient
                 System.out.print("networkmode " + hostConfig.getNetworkMode());
                 
                 //hostConfig.withCapAdd(com.github.dockerjava.api.model.Capability.NET_ADMIN)
-                hostConfig.withCapAdd(Capability.NET_ADMIN);
-                hostConfig.withCapAdd(Capability.NET_RAW);
-                hostConfig.withCapAdd(Capability.SYS_ADMIN);
+                //hostConfig.withCapAdd(Capability.NET_ADMIN);
+                //hostConfig.withCapAdd(Capability.NET_RAW);
+                //hostConfig.withCapAdd(Capability.SYS_ADMIN);
+                hostConfig.withCapAdd(Capability.NET_ADMIN, Capability.NET_RAW, Capability.SYS_ADMIN);  
                 hostConfig.getCapAdd();
                 System.out.print("Capability " + hostConfig.getCapAdd().toString() + "\n");
                 
@@ -2520,9 +2522,10 @@ public class dockerclient implements Idockerclient
                 
                 
                 //hostConfig.withCapAdd(com.github.dockerjava.api.model.Capability.NET_ADMIN)
-                hostConfig.withCapAdd(Capability.NET_ADMIN);
-                hostConfig.withCapAdd(Capability.NET_RAW);
-                hostConfig.withCapAdd(Capability.SYS_ADMIN);
+                hostConfig.withCapAdd(Capability.NET_ADMIN, Capability.NET_RAW, Capability.SYS_ADMIN);  
+                //hostConfig.withCapAdd(Capability.NET_ADMIN);
+                //hostConfig.withCapAdd(Capability.NET_RAW);
+                //hostConfig.withCapAdd(Capability.SYS_ADMIN);
                 hostConfig.getCapAdd();
                 System.out.print("Capability " + hostConfig.getCapAdd().toString() + "\n");
                 
@@ -3341,9 +3344,13 @@ public class dockerclient implements Idockerclient
         {
                 // add volume - dockersocket 
                 Volume dockersocket = new Volume("/var/run/docker.sock");
+                System.out.print("init docker.sock" + "\n");
                 
                 Volume ubussocket = new Volume("/var/run/ubus/ubus.sock");
                 System.out.print("init Volume ubus " + "\n");
+                
+                Volume optdocker = new Volume("/opt/docker");
+                System.out.print("init volume add /opt/docker" + "\n");
                 
                 //Volume vlttyd = new Volume("/etc/init.d/ttyd");
                 //System.out.print("init Volume ubus " + "\n");
@@ -3396,9 +3403,10 @@ public class dockerclient implements Idockerclient
                 hostConfig.getNetworkMode();
                 
                 //hostConfig.withCapAdd(com.github.dockerjava.api.model.Capability.NET_ADMIN)
-                hostConfig.withCapAdd(Capability.NET_ADMIN);
-                hostConfig.withCapAdd(Capability.NET_RAW);
-                hostConfig.withCapAdd(Capability.SYS_ADMIN);
+                //hostConfig.withCapAdd(Capability.NET_ADMIN);
+                //hostConfig.withCapAdd(Capability.NET_RAW);
+                //hostConfig.withCapAdd(Capability.SYS_ADMIN);
+                hostConfig.withCapAdd(Capability.NET_ADMIN, Capability.NET_RAW, Capability.SYS_ADMIN);  
                 hostConfig.getCapAdd();
                 
                 
@@ -3530,7 +3538,7 @@ public class dockerclient implements Idockerclient
                     .withName("openwrt2305host")
                     .withUser("root")
                     .withEnv("NETWORK_IF=" + ConfigPanel.stcontainerinterface)
-                    .withVolumes(dockersocket, ubussocket)
+                    .withVolumes(dockersocket, ubussocket, optdocker)
                     .withHostConfig(hostConfig)
                     .withExposedPorts(tcp7681) 
                     .withUser(stusermode)
@@ -3866,10 +3874,12 @@ public class dockerclient implements Idockerclient
                 
                 System.out.print("host network mode " + hostConfig.getNetworkMode() + "\n");
                 
+                                      
                 //hostConfig.withCapAdd(com.github.dockerjava.api.model.Capability.NET_ADMIN)
-                hostConfig.withCapAdd(Capability.NET_ADMIN);  
-                hostConfig.withCapAdd(Capability.NET_RAW);
-                hostConfig.withCapAdd(Capability.SYS_ADMIN);
+                //hostConfig.withCapAdd(Capability.NET_ADMIN);
+                //hostConfig.withCapAdd(Capability.NET_RAW);
+                //hostConfig.withCapAdd(Capability.SYS_ADMIN);
+                hostConfig.withCapAdd(Capability.NET_ADMIN, Capability.NET_RAW, Capability.SYS_ADMIN);  
                 hostConfig.getCapAdd();
                 System.out.print("Capability"  + hostConfig.getCapAdd().toString() + "\n");
                 
@@ -4296,10 +4306,11 @@ public class dockerclient implements Idockerclient
                 
                 System.out.print("host network mode " + hostConfig.getNetworkMode() + "\n");
                 
+                // CAP_SYS_ADMIN
                 //hostConfig.withCapAdd(com.github.dockerjava.api.model.Capability.NET_ADMIN)
-                hostConfig.withCapAdd(Capability.NET_ADMIN);  
-                hostConfig.withCapAdd(Capability.NET_RAW);
-                hostConfig.withCapAdd(Capability.SYS_ADMIN);
+                hostConfig.withCapAdd(Capability.NET_ADMIN, Capability.NET_RAW, Capability.SYS_ADMIN);  
+                //hostConfig.withCapAdd(Capability.NET_RAW);
+                //hostConfig.withCapAdd(Capability.SYS_ADMIN);
                 hostConfig.getCapAdd();
                 System.out.print("Capability"  + hostConfig.getCapAdd().toString() + "\n");
                 
@@ -4586,9 +4597,10 @@ public class dockerclient implements Idockerclient
                 System.out.print("start network mode for httpfileserver openwrt " + hostConfig.getNetworkMode() + "\n");
         
                 //hostConfig.withCapAdd(com.github.dockerjava.api.model.Capability.NET_ADMIN)
-                hostConfig.withCapAdd(Capability.NET_ADMIN);
-                hostConfig.withCapAdd(Capability.NET_RAW);
-                hostConfig.withCapAdd(Capability.SYS_ADMIN);
+                //hostConfig.withCapAdd(Capability.NET_ADMIN);
+                //hostConfig.withCapAdd(Capability.NET_RAW);
+                //hostConfig.withCapAdd(Capability.SYS_ADMIN);
+                hostConfig.withCapAdd(Capability.NET_ADMIN, Capability.NET_RAW, Capability.SYS_ADMIN);  
                 hostConfig.getCapAdd();
                 System.out.print("with capability " + hostConfig.getCapAdd() + "\n");
                 

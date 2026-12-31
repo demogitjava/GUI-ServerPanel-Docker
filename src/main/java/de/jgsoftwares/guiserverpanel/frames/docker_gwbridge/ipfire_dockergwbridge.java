@@ -8,14 +8,14 @@ package de.jgsoftwares.guiserverpanel.frames.docker_gwbridge;
  *
  * @author root
  */
-public class Ipfire_dockergwbridge extends javax.swing.JFrame {
+public class ipfire_dockergwbridge extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Ipfire_dockergwbridge.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ipfire_dockergwbridge.class.getName());
 
     /**
-     * Creates new form Ipfire_dockergwbridge
+     * Creates new form ipfire_dockergwbridge
      */
-    public Ipfire_dockergwbridge() {
+    public ipfire_dockergwbridge() {
         initComponents();
     }
 
@@ -34,11 +34,11 @@ public class Ipfire_dockergwbridge extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 479, Short.MAX_VALUE)
+            .addGap(0, 400, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 353, Short.MAX_VALUE)
+            .addGap(0, 300, Short.MAX_VALUE)
         );
 
         pack();
@@ -66,7 +66,7 @@ public class Ipfire_dockergwbridge extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Ipfire_dockergwbridge().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new ipfire_dockergwbridge().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
